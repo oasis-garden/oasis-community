@@ -197,7 +197,7 @@ body.hasnav{padding-bottom:calc(88px + env(safe-area-inset-bottom))}
   border-radius:12px;padding:8px 5px 7px;text-align:center;box-shadow:0 4px 12px -10px rgba(50,70,120,.35)}
 .stats b{display:block;font-size:18px;line-height:1.3;color:#1f3150}
 .stats small{font-size:10.5px;color:var(--sub);white-space:nowrap}
-.sidecard{background:rgba(255,253,249,.94);border:1px solid var(--line);border-radius:18px;padding:15px;
+.sidecard{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:15px;
   box-shadow:var(--shadow-sm)}
 .sc-title{font-size:11.5px;font-weight:700;letter-spacing:1px;color:var(--sub);margin-bottom:10px;display:flex;align-items:center;gap:6px}
 .sc-title:before{content:"";width:3px;height:11px;border-radius:2px;background:linear-gradient(180deg,var(--dragon1),var(--dragon5))}
@@ -229,7 +229,7 @@ body.hasnav{padding-bottom:calc(88px + env(safe-area-inset-bottom))}
 .sortrow .cnt{margin-left:auto;font-size:11.5px;color:var(--faint)}
 
 /* ===== 帖子卡片 ===== */
-.post{background:rgba(255,253,249,.96);border:1px solid rgba(228,221,207,.92);border-radius:20px;padding:17px 18px 12px;
+.post{background:var(--card);border:1px solid rgba(228,221,207,.92);border-radius:20px;padding:17px 18px 12px;
   margin-bottom:15px;box-shadow:0 2px 4px rgba(26,48,82,.02),0 16px 34px -26px rgba(26,48,82,.26);
   transition:border-color .18s,box-shadow .18s,transform .18s}
 .post:active{background:#fcfbf7}
@@ -332,7 +332,7 @@ body.hasnav{padding-bottom:calc(88px + env(safe-area-inset-bottom))}
 
 /* ===== 帖子详情 ===== */
 .dwrap{max-width:760px;margin:0 auto;padding:14px 14px 40px}
-.dcard{background:rgba(255,253,249,.96);border:1px solid var(--line);border-radius:20px;padding:18px 18px 14px;
+.dcard{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px 18px 14px;
   margin-bottom:12px;box-shadow:var(--shadow-sm)}
 .dtitle{font-size:21px;font-weight:600;line-height:1.45;margin:12px 0 8px;letter-spacing:.2px;word-break:break-word}
 .dtext{white-space:pre-wrap;word-break:break-word;line-height:1.9;font-size:15.5px;color:#2a3640}
@@ -670,89 +670,132 @@ body.hasnav{padding-bottom:calc(88px + env(safe-area-inset-bottom))}
 
 <svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;overflow:hidden">
   <defs>
-    <linearGradient id="dragonGrad" x1="40" y1="60" x2="500" y2="390" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#ff5c8a"/>
-      <stop offset=".18" stop-color="#ff9348"/>
-      <stop offset=".38" stop-color="#ffd24a"/>
-      <stop offset=".58" stop-color="#3ed8b2"/>
-      <stop offset=".78" stop-color="#4c9cff"/>
-      <stop offset="1" stop-color="#8a63ff"/>
+    <linearGradient id="dragonGrad" x1="30" y1="40" x2="500" y2="400" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ff2f68"/>
+      <stop offset=".18" stop-color="#ff6a2a"/>
+      <stop offset=".36" stop-color="#ffcb2f"/>
+      <stop offset=".56" stop-color="#1fd69f"/>
+      <stop offset=".76" stop-color="#2f95ff"/>
+      <stop offset="1" stop-color="#6c45ff"/>
     </linearGradient>
-    <linearGradient id="dragonLight" x1="80" y1="70" x2="260" y2="270" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#fffbe2"/>
-      <stop offset=".48" stop-color="#ffd9e6"/>
-      <stop offset="1" stop-color="#d5ecff"/>
+    <linearGradient id="dragonLight" x1="90" y1="60" x2="320" y2="300" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff3c2"/>
+      <stop offset=".45" stop-color="#ffd3a8"/>
+      <stop offset="1" stop-color="#a9e4ff"/>
     </linearGradient>
-    <linearGradient id="dragonHorn" x1="110" y1="24" x2="210" y2="100" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#ffb347"/>
-      <stop offset="1" stop-color="#ff6f91"/>
+    <linearGradient id="dragonDeep" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1c2448"/>
+      <stop offset="1" stop-color="#333b73"/>
+    </linearGradient>
+    <linearGradient id="dragonHorn" x1="90" y1="10" x2="260" y2="100" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff0a8"/>
+      <stop offset=".5" stop-color="#ffb13b"/>
+      <stop offset="1" stop-color="#ff5c6c"/>
     </linearGradient>
     <symbol id="dragonArt" viewBox="0 0 520 420">
-      <!-- 尾巴尖 -->
-      <path d="M 464 152 C 486 126 512 134 508 164 C 490 180 472 176 464 152 Z" fill="url(#dragonGrad)"/>
-      <!-- 卷曲的身体 -->
-      <path d="M 188 168 C 250 140 314 194 274 242 C 234 288 166 310 190 350 C 216 392 296 384 348 342 C 392 306 398 252 446 222 C 476 204 494 178 482 148"
-        fill="none" stroke="url(#dragonGrad)" stroke-width="58" stroke-linecap="round"/>
-      <path d="M 188 168 C 250 140 314 194 274 242 C 234 288 166 310 190 350 C 216 392 296 384 348 342 C 392 306 398 252 446 222 C 476 204 494 178 482 148"
-        fill="none" stroke="#fff8e8" stroke-opacity=".34" stroke-width="17" stroke-linecap="round"/>
-      <!-- 身上的小鳞片 -->
-      <g fill="#fff" opacity=".34">
-        <circle cx="249" cy="188" r="6"/><circle cx="266" cy="216" r="5"/>
-        <circle cx="231" cy="292" r="6"/><circle cx="207" cy="328" r="5"/>
-        <circle cx="236" cy="373" r="6"/><circle cx="288" cy="373" r="6"/>
-        <circle cx="334" cy="348" r="5"/><circle cx="380" cy="308" r="6"/>
-        <circle cx="410" cy="252" r="6"/><circle cx="455" cy="214" r="5"/>
+      <!-- 尾部火焰：与身体末端衔接 -->
+      <path d="M 452 230 C 476 210 488 176 484 128 C 500 148 510 136 508 108 C 522 146 512 190 486 214 C 476 224 466 234 454 240 Z" fill="url(#dragonGrad)" stroke="url(#dragonDeep)" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M 480 214 C 498 190 502 162 500 140 C 510 162 508 190 492 208 C 488 212 484 216 478 222 Z" fill="url(#dragonLight)" opacity=".62"/>
+
+      <!-- 身体主曲线 -->
+      <path d="M 190 166 C 232 112 298 96 336 146 C 368 190 326 246 274 284 C 226 318 232 356 292 366 C 362 378 420 334 436 272 C 442 234 450 216 470 202"
+        fill="none" stroke="url(#dragonDeep)" stroke-width="64" stroke-linecap="round" opacity=".9"/>
+      <path d="M 190 166 C 232 112 298 96 336 146 C 368 190 326 246 274 284 C 226 318 232 356 292 366 C 362 378 420 334 436 272 C 442 234 450 216 470 202"
+        fill="none" stroke="url(#dragonGrad)" stroke-width="56" stroke-linecap="round"/>
+      <path d="M 190 166 C 232 112 298 96 336 146 C 368 190 326 246 274 284 C 226 318 232 356 292 366 C 362 378 420 334 436 272 C 442 234 450 216 470 202"
+        fill="none" stroke="url(#dragonLight)" stroke-opacity=".36" stroke-width="15" stroke-linecap="round"/>
+
+      <!-- 背鳍：尖锐的龙鳍 -->
+      <g fill="url(#dragonGrad)" stroke="url(#dragonDeep)" stroke-width="2" stroke-linejoin="round">
+        <path d="M 242 122 L 268 76 L 284 122 Z"/>
+        <path d="M 306 112 L 344 78 L 342 126 Z" opacity=".92"/>
+        <path d="M 366 168 L 412 154 L 386 200 Z"/>
+        <path d="M 252 330 L 244 380 L 282 346 Z" opacity=".9"/>
+        <path d="M 324 372 L 346 406 L 358 370 Z" opacity=".86"/>
+        <path d="M 414 328 L 448 344 L 432 308 Z" opacity=".88"/>
       </g>
-      <!-- 小爪子 -->
-      <g>
-        <ellipse cx="293" cy="331" rx="25" ry="15" transform="rotate(-20 293 331)" fill="url(#dragonGrad)"/>
-        <circle cx="276" cy="340" r="5" fill="#fff" opacity=".86"/>
-        <circle cx="288" cy="345" r="5" fill="#fff" opacity=".86"/>
-        <circle cx="300" cy="344" r="4.5" fill="#fff" opacity=".86"/>
-        <ellipse cx="365" cy="347" rx="23" ry="14" transform="rotate(-34 365 347)" fill="url(#dragonGrad)"/>
-        <circle cx="349" cy="356" r="4.5" fill="#fff" opacity=".86"/>
-        <circle cx="361" cy="359" r="4.5" fill="#fff" opacity=".86"/>
-        <circle cx="372" cy="355" r="4" fill="#fff" opacity=".86"/>
+
+      <!-- 鳞纹：锐利的 V 形鳞片 -->
+      <g fill="none" stroke="#fff" stroke-opacity=".32" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M 226 152 l 8 -10 l 8 10"/><path d="M 252 136 l 8 -10 l 8 10"/>
+        <path d="M 284 134 l 8 -10 l 8 10"/><path d="M 320 148 l 8 -10 l 8 10"/>
+        <path d="M 344 180 l 8 -10 l 8 10"/><path d="M 328 214 l 8 -10 l 8 10"/>
+        <path d="M 288 250 l 8 -10 l 8 10"/><path d="M 244 298 l 8 -10 l 8 10"/>
+        <path d="M 246 334 l 8 -10 l 8 10"/><path d="M 282 356 l 8 -10 l 8 10"/>
+        <path d="M 330 362 l 8 -10 l 8 10"/><path d="M 378 340 l 8 -10 l 8 10"/>
+        <path d="M 414 300 l 8 -10 l 8 10"/><path d="M 442 254 l 8 -10 l 8 10"/>
       </g>
-      <!-- 鬃毛 / 背鳍 -->
-      <path d="M 196 104 C 236 70 274 82 278 110 C 250 132 214 130 196 104 Z" fill="url(#dragonLight)"/>
-      <path d="M 196 146 C 238 140 266 162 260 190 C 232 198 206 184 196 146 Z" fill="url(#dragonGrad)" opacity=".72"/>
-      <path d="M 212 188 C 246 192 270 216 260 240 C 236 242 216 222 212 188 Z" fill="url(#dragonLight)" opacity=".92"/>
-      <!-- 龙角 -->
-      <g fill="none" stroke="url(#dragonHorn)" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M 126 96 C 106 64 120 38 146 24" stroke-width="12"/>
-        <path d="M 115 58 C 100 54 88 56 80 64" stroke-width="6"/>
-        <path d="M 162 88 C 166 54 190 38 214 30" stroke-width="12"/>
-        <path d="M 186 52 C 198 44 208 42 220 42" stroke-width="6"/>
+
+      <!-- 前爪 -->
+      <g stroke="url(#dragonDeep)" stroke-width="3" stroke-linejoin="round">
+        <path d="M 292 206 C 274 220 262 240 254 260 L 242 244 L 236 268 L 224 252 L 228 280 C 252 280 278 262 304 232 Z" fill="url(#dragonGrad)"/>
+        <path d="M 220 274 L 204 286 L 224 288 Z" fill="#fff3c2"/>
+        <path d="M 232 282 L 224 300 L 240 288 Z" fill="#fff3c2"/>
+        <path d="M 246 286 L 246 304 L 254 286 Z" fill="#fff3c2"/>
+        <path d="M 392 324 C 414 330 438 344 454 360 C 460 366 460 372 456 376 C 450 370 444 366 440 366 L 438 386 C 432 376 426 370 422 368 L 414 382 C 414 370 408 362 402 358 C 388 348 378 338 370 328 Z" fill="url(#dragonGrad)"/>
+        <path d="M 448 352 L 472 360 L 450 366 Z" fill="#fff3c2"/>
+        <path d="M 438 368 L 452 394 L 430 380 Z" fill="#fff3c2"/>
+        <path d="M 420 370 L 412 398 L 406 376 Z" fill="#fff3c2"/>
       </g>
-      <!-- 头 -->
-      <ellipse cx="152" cy="137" rx="68" ry="57" fill="url(#dragonGrad)"/>
-      <!-- 耳朵 -->
-      <path d="M 198 110 C 228 86 252 94 256 114 C 236 130 214 130 198 110 Z" fill="url(#dragonLight)"/>
-      <!-- 鼻吻 -->
-      <ellipse cx="103" cy="164" rx="48" ry="33" fill="url(#dragonLight)"/>
-      <!-- 眼睛 -->
-      <circle cx="145" cy="126" r="18" fill="#fff"/>
-      <circle cx="140" cy="129" r="9.5" fill="#263455"/>
-      <circle cx="136.5" cy="125" r="3.4" fill="#fff"/>
-      <path d="M 127 103 Q 143 95 161 104" fill="none" stroke="#334a79" stroke-width="4.5" stroke-linecap="round" opacity=".55"/>
-      <!-- 腮红 -->
-      <ellipse cx="128" cy="164" rx="12" ry="7.5" fill="#ff4f87" opacity=".34"/>
-      <!-- 鼻孔与微笑 -->
-      <ellipse cx="77" cy="154" rx="4.2" ry="3.2" fill="#2b385c" opacity=".68"/>
-      <ellipse cx="91" cy="148" rx="3.5" ry="2.8" fill="#2b385c" opacity=".6"/>
-      <path d="M 77 172 Q 98 188 126 176" fill="none" stroke="#2b385c" stroke-width="4" stroke-linecap="round" opacity=".62"/>
-      <!-- 龙须 -->
-      <g fill="none" stroke="url(#dragonGrad)" stroke-width="4.5" stroke-linecap="round">
-        <path d="M 62 154 C 38 136 18 148 12 170"/>
-        <path d="M 66 170 C 42 170 28 188 32 208"/>
+
+      <!-- 鬃毛：刀锋状 -->
+      <g fill="url(#dragonGrad)" stroke="url(#dragonDeep)" stroke-width="2" stroke-linejoin="round">
+        <path d="M 186 96 L 242 70 L 210 104 L 262 106 L 214 128 L 258 146 L 204 148 Z"/>
+        <path d="M 192 146 L 236 158 L 206 170 L 242 188 L 196 184 Z" opacity=".92"/>
       </g>
-      <!-- 星星点缀 -->
+      <path d="M 204 108 L 238 92 L 214 110 L 246 118 L 208 132 Z" fill="url(#dragonLight)" opacity=".5"/>
+
+      <!-- 龙角：长而分叉 -->
+      <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M 128 90 C 118 58 136 28 170 10" stroke="url(#dragonDeep)" stroke-width="15"/>
+        <path d="M 128 90 C 118 58 136 28 170 10" stroke="url(#dragonHorn)" stroke-width="9"/>
+        <path d="M 128 50 C 112 36 96 32 80 36" stroke="url(#dragonDeep)" stroke-width="12"/>
+        <path d="M 128 50 C 112 36 96 32 80 36" stroke="url(#dragonHorn)" stroke-width="7"/>
+        <path d="M 166 82 C 184 50 212 32 246 22" stroke="url(#dragonDeep)" stroke-width="15"/>
+        <path d="M 166 82 C 184 50 212 32 246 22" stroke="url(#dragonHorn)" stroke-width="9"/>
+        <path d="M 198 46 C 210 32 226 24 242 22" stroke="url(#dragonDeep)" stroke-width="12"/>
+        <path d="M 198 46 C 210 32 226 24 242 22" stroke="url(#dragonHorn)" stroke-width="7"/>
+      </g>
+
+      <!-- 头部：棱角分明的龙头 -->
+      <g stroke="url(#dragonDeep)" stroke-width="3.5" stroke-linejoin="round">
+        <path d="M 198 98 C 176 78 142 74 112 86 C 84 94 58 112 34 136 L 20 148 L 48 150 L 76 140 C 88 154 108 164 130 162 L 142 182 L 166 176 L 190 158 L 206 132 Z" fill="url(#dragonGrad)"/>
+        <path d="M 86 158 L 54 180 L 96 184 L 132 168 Z" fill="url(#dragonGrad)"/>
+      </g>
+      <!-- 口腔与獠牙 -->
+      <path d="M 48 152 L 86 154 L 122 168 L 90 174 L 62 166 Z" fill="#1b2142"/>
+      <path d="M 66 156 L 58 180 L 76 160 Z" fill="#fff7dd"/>
+      <path d="M 90 160 L 84 182 L 102 166 Z" fill="#fff7dd"/>
+      <path d="M 104 174 L 110 158 L 122 170 Z" fill="#fff7dd"/>
+      <!-- 鼻部与鼻孔 -->
+      <path d="M 46 130 C 34 120 22 126 24 140 C 26 148 34 150 42 144" fill="none" stroke="url(#dragonDeep)" stroke-width="6" stroke-linecap="round"/>
+      <ellipse cx="48" cy="136" rx="5" ry="3.5" fill="#1b2142" transform="rotate(-25 48 136)"/>
+      <!-- 眉骨与眼睛 -->
+      <path d="M 108 106 L 166 92 L 172 106 L 122 122 Z" fill="url(#dragonDeep)"/>
+      <path d="M 122 112 L 160 102 L 152 118 L 126 124 Z" fill="#fff2b0"/>
+      <path d="M 136 108 L 148 114 L 134 120 Z" fill="#1b2142"/>
+      <path d="M 124 112 L 160 102" stroke="#fff" stroke-width="2" opacity=".8"/>
+      <!-- 面甲纹路 -->
+      <path d="M 170 106 C 188 108 198 120 194 138" fill="none" stroke="url(#dragonDeep)" stroke-width="5" stroke-linecap="round" opacity=".9"/>
+      <path d="M 112 142 C 136 142 154 150 168 162" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="4" stroke-linecap="round"/>
+
+      <!-- 龙须：凌厉的长须 -->
+      <g fill="none" stroke-linecap="round">
+        <path d="M 34 142 C 6 116 -14 134 0 158 C 10 174 2 192 -16 196" stroke="url(#dragonDeep)" stroke-width="8"/>
+        <path d="M 34 142 C 6 116 -14 134 0 158 C 10 174 2 192 -16 196" stroke="url(#dragonGrad)" stroke-width="4.5"/>
+        <path d="M 40 150 C 14 156 4 180 20 200 C 30 212 24 230 6 238" stroke="url(#dragonDeep)" stroke-width="8"/>
+        <path d="M 40 150 C 14 156 4 180 20 200 C 30 212 24 230 6 238" stroke="url(#dragonGrad)" stroke-width="4.5"/>
+        <path d="M 66 176 C 50 194 44 212 48 232" stroke="url(#dragonDeep)" stroke-width="7"/>
+        <path d="M 66 176 C 50 194 44 212 48 232" stroke="url(#dragonGrad)" stroke-width="4"/>
+      </g>
+
+      <!-- 闪电与星火 -->
       <g fill="url(#dragonGrad)">
-        <path d="M 64 62 Q 66 76 80 78 Q 66 80 64 94 Q 62 80 48 78 Q 62 76 64 62 Z"/>
-        <path d="M 462 296 Q 464 307 475 309 Q 464 311 462 322 Q 460 311 449 309 Q 460 307 462 296 Z" opacity=".8"/>
-        <circle cx="438" cy="68" r="6" opacity=".75"/>
-        <circle cx="92" cy="266" r="5" opacity=".65"/>
+        <path d="M 444 62 L 456 92 L 474 78 L 464 106 L 482 104 L 456 122 L 458 96 L 440 104 Z" opacity=".92"/>
+        <path d="M 344 38 l 6 16 l 16 6 l -16 6 l -6 16 l -6 -16 l -16 -6 l 16 -6 Z" opacity=".72"/>
+        <path d="M 52 62 l 4 11 l 11 4 l -11 4 l -4 11 l -4 -11 l -11 -4 l 11 -4 Z" opacity=".65"/>
+        <circle cx="396" cy="400" r="5" opacity=".65"/>
+        <circle cx="18" cy="286" r="4" opacity=".5"/>
       </g>
     </symbol>
   </defs>
